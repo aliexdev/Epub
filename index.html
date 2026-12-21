@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فوليو | تحويل ملفات PDF العربية إلى EPUB</title>
+<meta name="claude:search" content="موقع عربي لتحويل ملفات PDF إلى كتب EPUB. يرفع المستخدم الملف فيستخرج النص العربي أو يقرأ الصفحات الممسوحة ضوئياً، ويعرض نسبة التقدم ثم يتيح تنزيل الكتاب ومعاينته على جهاز قراءة. يشبه محولات PDF إلى EPUB لكن بتخصص في العربية واتجاه اليمين إلى اليسار.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%235B2BB8%27 stroke-width=%271.7%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5zM12 6.5v13%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF8F7;--card:#fff;--ink:#1B1530;--mut:#5F5870;--pri:#5B2BB8;--pri2:#7C4DDB;--onpri:#fff;--line:#DCD3EE;--soft:#F1EBFB;--ok:#1F8A5B;--warn:#A86A12;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14101F;--card:#1D1830;--ink:#F1EDFA;--mut:#A79FBD;--pri:#A98BF0;--pri2:#8E6CE6;--onpri:#14101F;--line:#372F52;--soft:#251E3B;--ok:#4BC08A;--warn:#E0A94F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14101F;--card:#1D1830;--ink:#F1EDFA;--mut:#A79FBD;--pri:#A98BF0;--pri2:#8E6CE6;--onpri:#14101F;--line:#372F52;--soft:#251E3B;--ok:#4BC08A;--warn:#E0A94F;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.8 "IBM Plex Sans Arabic",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit}button,input,summary{font:inherit}
+:focus-visible{outline:3px solid var(--pri2);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--pri)}
+.logo b{font:700 28px/1 Amiri,serif;color:var(--ink)}
+.sub{color:var(--mut);font-size:14px;padding-inline-start:14px;border-inline-start:1px solid var(--line)}
+.links{display:flex;gap:28px;margin-inline:auto}
+.links a{text-decoration:none;font-weight:500;color:var(--ink)}.links a:hover{color:var(--pri)}
+.ic{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:56px 0 40px}
+.eyebrow{color:var(--pri);font-weight:600;margin:0 0 8px}
+h1{font:700 clamp(40px,6vw,68px)/1.25 Amiri,serif;margin:0 0 18px;letter-spacing:0}
+h1 span{color:var(--pri)}
+.lead{font-size:18px;color:var(--mut);max-width:34em;margin:0 0 28px}
+.box{background:var(--card);border:1.5px solid var(--pri2);border-radius:24px;padding:30px;text-align:center;min-height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;transition:background .2s}
+.box.drag{background:var(--soft)}
+.box h2{font:700 26px/1.4 Amiri,serif;margin:6px 0 0}
+.box p{margin:0;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 30px;background:linear-gradient(90deg,var(--pri),var(--pri2));color:var(--onpri);font-weight:600;cursor:pointer;margin:14px 0 6px}
+.btn.alt{background:var(--soft);color:var(--pri)}
+.note{display:flex;gap:8px;align-items:center;justify-content:center;color:var(--mut);font-size:14px;margin-top:14px}
+details.adv{margin-top:10px;font-size:14px;color:var(--mut);width:100%;text-align:start}
+details.adv input[type=text]{width:100%;margin-top:6px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);direction:ltr}
+.pct{font:700 64px/1 Amiri,serif;color:var(--pri)}
+.bar{width:100%;height:12px;border-radius:99px;background:var(--soft);overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pri),var(--pri2));border-radius:99px;transition:width .25s}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.chip{font-size:13px;padding:3px 12px;border-radius:99px;background:var(--soft);color:var(--ink)}
+.err{color:var(--warn);font-weight:500}
+.fname{direction:ltr;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut);font-size:14px}
+[hidden]{display:none!important}
+.stage{display:grid;place-items:center;gap:14px}
+.dev{width:min(300px,80vw);background:#26212F;border-radius:28px;padding:16px 16px 12px;box-shadow:0 30px 60px -24px rgba(50,20,100,.5)}
+.scr{height:390px;overflow:hidden;background:#EEECE6;color:#1d1b20;border-radius:8px;padding:22px 20px;font:400 16px/1.95 Amiri,serif;text-align:justify}
+.scr h3{font:700 24px/1.5 Amiri,serif;text-align:center;margin:8px 0 14px}.scr h4{font:700 18px/1.6 Amiri,serif;margin:6px 0}
+.scr p{margin:0 0 10px}
+.ctl{display:flex;justify-content:space-between;align-items:center;color:#c9c3d6;font-size:13px;padding-top:10px}
+.ctl button{background:none;border:0;color:#e6e0f3;cursor:pointer;padding:4px 10px;border-radius:8px}.ctl button:disabled{opacity:.35}
+.cap{color:var(--mut);font-size:14px;text-align:center}
+section{padding:56px 0}
+h2.t{font:700 38px/1.3 Amiri,serif;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card h3{margin:10px 0 4px;font-size:19px}.card p{margin:0;color:var(--mut);font-size:15px}
+.card svg{color:var(--pri)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:0;list-style:none;margin:0}
+.steps li{counter-increment:s;border-inline-start:3px solid var(--pri2);padding:4px 16px}
+.steps li::before{content:counter(s);font:700 34px/1 Amiri,serif;color:var(--pri)}
+.steps h3{margin:6px 0 2px;font-size:18px}.steps p{margin:0;color:var(--mut);font-size:15px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}.faq summary{cursor:pointer;font-weight:600}
+.faq p{color:var(--mut);margin:8px 0 0}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:14px;text-align:center}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:32px;padding-top:32px}.grid,.steps{grid-template-columns:1fr}.links,.sub{display:none}.nav{gap:12px}.nav .ic:last-child{margin-inline-start:auto}.box{padding:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#top" aria-label="فوليو">
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5zM12 6.5v13"/></svg>
+    <b>فوليو</b></a>
+  <span class="sub">PDF إلى EPUB</span>
+  <nav class="links"><a href="#features">المزايا</a><a href="#how">كيف يعمل</a><a href="#faq">الأسئلة الشائعة</a></nav>
+  <button class="ic" id="th" aria-label="تبديل المظهر"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <p class="eyebrow">طريقة أفضل للقراءة</p>
+    <h1>ملفات PDF العربية،<br><span>جاهزة للقراءة.</span></h1>
+    <p class="lead">حوّل كتبك العربية من PDF إلى EPUB لقراءة مريحة على كيندل وأي جهاز قراءة. يدعم الملفات النصية والممسوحة ضوئياً.</p>
+
+    <div class="box" id="drop">
+      <div id="s-idle" class="stage" style="width:100%">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--pri)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5"/><path d="M12 21v-8m0 0-3 3m3-3 3 3"/></svg>
+        <div><h2>اختر ملف PDF</h2><p>أو اسحبه وأفلته هنا</p></div>
+        <button class="btn" id="pick" type="button">اختيار ملف PDF</button>
+        <p style="font-size:14px">ملفات PDF حتى ١٠٠ ميغابايت</p>
+        <details class="adv"><summary>إعدادات متقدمة</summary>
+          <label style="display:flex;gap:8px;margin-top:8px"><input type="checkbox" id="force"> فرض القراءة الضوئية (OCR) على صفحات المتن فقط</label>
+          <p style="margin:8px 0">سيُحافظ على الصفحات التمهيدية (الغلاف والحقوق والفهرس) كصور أصلية، ثم يبدأ تحويل متن الكتاب إلى نص قابل لإعادة التدفق.</p><label style="display:block;margin-top:8px">عنوان خدمة الذكاء الاصطناعي للصفحات الممسوحة
+          <input type="text" id="ep" value="/api/ocr"></label></details>
+        <input type="file" id="file" accept="application/pdf,.pdf" hidden>
+      </div>
+      <div id="s-work" class="stage" style="width:100%" hidden>
+        <div class="fname" id="fn"></div>
+        <div class="pct" id="pct">٠٪</div>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pb"><i id="pf"></i></div>
+        <div id="stg" aria-live="polite">جارٍ التحضير…</div>
+        <div class="chips" id="chips"></div>
+        <div class="err" id="err" hidden></div>
+        <button class="btn alt" id="again0" type="button" hidden>جرّب ملفاً آخر</button>
+      </div>
+      <div id="s-done" class="stage" style="width:100%" hidden>
+        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8 12.3 2.6 2.6L16 9.5"/></svg>
+        <h2 style="margin:0">اكتمل التحويل</h2>
+        <p id="sum"></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+          <button class="btn" id="dl" type="button">تنزيل EPUB</button>
+          <button class="btn alt" id="again" type="button">تحويل ملف آخر</button></div>
+        <p class="err" id="warn" hidden></p>
+      </div>
+    </div>
+    <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--pri)" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>تتم قراءة الصفحات النصية داخل متصفحك دون رفعها. لا حساب مطلوب.</div>
+  </div>
+
+  <div class="stage">
+    <div class="dev"><div class="scr" id="scr" aria-live="polite"></div>
+      <div class="ctl"><button id="pv">السابق</button><span id="pg"></span><button id="nx">التالي</button></div></div>
+    <div class="cap" id="cap">معاينة حية: ستظهر هنا صفحات كتابك بعد التحويل</div>
+  </div>
+</div>
+
+<div class="wrap"><section id="features" style="padding-top:24px">
+  <h2 class="t">مصمَّم للعربية أولاً</h2>
+  <div class="grid">
+    <div class="card"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 12h10M4 17h13"/></svg><h3>اتجاه صحيح من اليمين إلى اليسار</h3><p>يُبنى الكتاب بلغة عربية واتجاه RTL، وتُوحَّد أشكال الحروف المتصلة فيسهل البحث والنسخ.</p></div>
+    <div class="card"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg><h3>يعالج كل صفحة بما يناسبها</h3><p>الصفحة النصية تُستخرج مباشرة، والممسوحة تُقرأ بالقراءة الضوئية، وما تعذّر قراءته يُعلَّم للمراجعة.</p></div>
+    <div class="card"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6z"/></svg><h3>ملفاتك تبقى خاصة</h3><p>لا نخزّن ملفك. الصفحات النصية لا تغادر جهازك، وتُرسل الممسوحة فقط لقراءتها ثم تُحذف.</p></div>
+  </div></section>
+
+<section id="how"><h2 class="t">كيف يعمل</h2>
+  <ol class="steps">
+    <li><h3>ارفع الملف</h3><p>اسحب ملف PDF إلى المربع أو اخترْه من جهازك.</p></li>
+    <li><h3>يُفحص كل صفحة</h3><p>يتبع الموقع أنسب مسار لكل صفحة، ويعرض لك نسبة التقدم لحظة بلحظة.</p></li>
+    <li><h3>نزّل كتابك</h3><p>عاين الكتاب على الجهاز الظاهر أمامك، ثم نزّل ملف EPUB.</p></li>
+  </ol></section>
+
+<section id="faq" class="faq"><h2 class="t">الأسئلة الشائعة</h2>
+  <details><summary>هل يقرأ الموقع الكتب الممسوحة ضوئياً؟</summary><p>نعم. الصفحات التي لا تحتوي نصاً تُحوَّل إلى صور وتُقرأ بالقراءة الضوئية. الدقة أعلى مع الكتب الحديثة الواضحة، وأقل مع المخطوطات والمسح الضعيف.</p></details>
+  <details><summary>هل أحتاج مراجعة النتيجة؟</summary><p>يُنصح بمراجعة سريعة، خصوصاً للآيات والأحاديث والأشعار. الصفحات التي تعذّرت قراءتها تظهر في الكتاب بعلامة مراجعة.</p></details>
+  <details><summary>أين تذهب ملفاتي؟</summary><p>لا يُخزَّن شيء. الصفحات النصية تُعالج في متصفحك، والصفحات الممسوحة ترسَل كصور فقط إلى خدمة القراءة ثم تُهمل.</p></details>
+  <details><summary>هل التحويل مجاني؟</summary><p>التحويل المباشر مجاني بلا حدود. القراءة الضوئية بالذكاء الاصطناعي لها سقف يومي حسب إعداد الخدمة.</p></details></section>
+</div></main>
+<footer>© فوليو — حوّل كتبك العربية بثقة. ارفع ما تملك حق استخدامه فقط.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),ar=n=>Number(n).toLocaleString('ar-SA');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=t=>t.normalize('NFKC').replace(/[\u200B\uFEFF\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,'').replace(/\s+/g,' ').trim();
+const END=/[.!؟?:؛»”)"]$/;
+let result=null,busy=false;
+
+/* ---------- theme ---------- */
+$('#th').onclick=()=>{const d=document.documentElement,dk=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dk?'light':'dark'};
+
+/* ---------- reader device ---------- */
+let screens=[],cur=0;
+const SAMPLE=[{k:'h',t:'طريق الجبل'},{k:'p',t:'كان هواء الصباح صافياً وهادئاً، ولامس أول ضوء قمم الجبال البعيدة.'},{k:'p',t:'بدت البداية كما تمنّاها، رحلة طال انتظارها وخطوات تعرف طريقها.'}];
+function paginate(blocks){const MAX=280,out=[];let s=[],n=0;const flush=()=>{if(s.length)out.push(s);s=[];n=0};
+  for(const b of blocks){
+    if(b.k==='h'){const c=b.t.length+90;if(n&&n+c>MAX)flush();s.push(b);n+=c;continue}
+    let t=b.t;
+    while(t){const room=MAX-n;if(room<60){flush();continue}
+      if(t.length<=room){s.push({k:'p',t});n+=t.length+20;t=''}
+      else{let k=t.lastIndexOf(' ',room);if(k<room*.5)k=room;s.push({k:'p',t:t.slice(0,k)});t=t.slice(k).trimStart();flush()}}}
+  flush();return out.length?out:[[]]}
+function show(i){cur=Math.max(0,Math.min(screens.length-1,i));const el=$('#scr');el.replaceChildren();for(const b of screens[cur]){const e=document.createElement(b.k==='h'?(cur===0||screens[cur][0]===b?'h3':'h4'):'p');e.textContent=b.t;el.append(e)}$('#pg').textContent=ar(cur+1)+' / '+ar(screens.length);$('#pv').disabled=cur===0;$('#nx').disabled=cur===screens.length-1}
+$('#pv').onclick=()=>show(cur-1);$('#nx').onclick=()=>show(cur+1);
+addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowLeft')show(cur+1);if(e.key==='ArrowRight')show(cur-1)});
+function load(blocks){screens=paginate(blocks);show(0)}
+load(SAMPLE);
+
+/* ---------- extraction ---------- */
+function lineize(tc){
+  const it=tc.items.filter(t=>t.str.trim()).map(t=>({s:t.str,x:t.transform[4],y:t.transform[5],h:t.height||Math.abs(t.transform[3]),w:t.width}));
+  it.sort((a,b)=>b.y-a.y);const rows=[];
+  for(const t of it){const r=rows[rows.length-1];if(r&&Math.abs(r.y-t.y)<=Math.max(r.h,t.h)*.5){r.it.push(t);r.h=Math.max(r.h,t.h)}else rows.push({y:t.y,h:t.h,it:[t]})}
+  return rows.map(r=>{const a=(r.it.map(t=>t.s).join('').match(/[\u0600-\u06FF\uFB50-\uFEFF]/g)||[]).length,l=(r.it.map(t=>t.s).join('').match(/[A-Za-z]/g)||[]).length,rtl=a>=l;
+    r.it.sort((p,q)=>rtl?q.x-p.x:p.x-q.x);let t='';
+    r.it.forEach((c,i)=>{if(i){const p=r.it[i-1],gap=rtl?p.x-(c.x+c.w):c.x-(p.x+p.w);if(gap>r.h*.15&&!/\s$/.test(t)&&!/^\s/.test(c.s))t+=' '}t+=c.s});
+    return{t:norm(t),y:r.y,h:r.h,x0:Math.min(...r.it.map(c=>c.x)),x1:Math.max(...r.it.map(c=>c.x+c.w))}}).filter(l=>l.t);
+}
+function good(L){const t=L.map(l=>l.t).join(' '),let_=(t.match(/\p{L}/gu)||[]).length;if(let_<8)return false;const bad=(t.match(/[\uFFFD\uE000-\uF8FF]/g)||[]).length;return bad/t.length<.03&&let_/t.length>.5}
+function strip(P){const key=t=>t.replace(/[0-9\u0660-\u0669\u06F0-\u06F9]+/g,'#').trim(),cnt={};
+  P.forEach(L=>{if(L&&L.length)[L[0],L[L.length-1]].forEach(l=>{const k=key(l.t);cnt[k]=(cnt[k]||0)+1})});
+  const th=Math.max(3,P.length*.4);
+  return P.map(L=>L&&L.filter((l,i)=>{if(i&&i<L.length-1)return true;const k=key(l.t);return!(k==='#'||cnt[k]>=th)}))}
+function blocksFromLines(L){if(!L.length)return[];const hs=L.map(l=>l.h).sort((a,b)=>a-b),mh=hs[hs.length>>1]||10,mw=Math.max(...L.map(l=>l.x1-l.x0)),out=[];let p=null;
+  for(const l of L){if(l.h>mh*1.3&&l.t.length<90){out.push({k:'h',t:l.t});p=null;continue}
+    if(!p||p.y-l.y>mh*1.9||(END.test(p.t)&&p.x1-p.x0<mw*.8))out.push({k:'p',t:l.t});else out[out.length-1].t+=' '+l.t;p=l}return out}
+function blocksFromText(t){return t.replace(/\r/g,'').split(/\n{2,}/).map(s=>s.trim()).filter(Boolean).map(s=>/^#{1,3}\s/.test(s)?{k:'h',t:norm(s.replace(/^#{1,3}\s*/,''))}:{k:'p',t:norm(s)}).filter(b=>b.t)}
+
+/* ---------- OCR (AI endpoint, then local Tesseract) ---------- */
+let tessP=null;const loadTess=()=>tessP||(tessP=new Promise((ok,no)=>{if(window.Tesseract)return ok();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js';s.onload=ok;s.onerror=no;document.head.append(s)}));
+const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(b)});
+function isBlank(cv){const d=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;let dark=0,tot=0;for(let i=0;i<d.length;i+=16){tot++;if(d[i]*.3+d[i+1]*.59+d[i+2]*.11<150)dark++}return dark/tot<.0005}
+async function ocr(pg){
+  const vp=pg.getViewport({scale:2}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
+  try{
+    await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+    if(isBlank(cv))return{tier:'blank',text:''};
+    try{const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.85)),body=JSON.stringify({image:await b64(blob),mime:'image/jpeg'}),ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),45000);
+      let res;try{res=await fetch($('#ep').value.trim()||'/api/ocr',{method:'POST',headers:{'content-type':'application/json'},body,signal:ctl.signal})}finally{clearTimeout(tm)}
+      if(res.ok){const j=await res.json();if(j.text&&j.text.trim())return{tier:'ai',text:j.text}}}catch(e){}
+    try{await loadTess();const{data}=await Tesseract.recognize(cv,'ara');if(data.text.trim())return{tier:'ocr',text:data.text}}catch(e){}
+    return{tier:'fail',text:''}
+  }catch(e){return{tier:'fail',text:''}}
+  finally{cv.width=cv.height=0}}
+
+/* ---------- EPUB: preserve front matter as page images ---------- */
+const CSS='html{direction:rtl}body{direction:rtl;text-align:justify;line-height:1.9;font-family:"Amiri","Noto Naskh Arabic",serif;margin:5%}h2{text-align:center;margin:1.6em 0 1em;break-after:avoid}p{margin:0 0 .8em;orphans:2;widows:2}.facsimile{margin:0;padding:0;text-align:center}.facsimile img{display:block;width:100%;height:auto;max-height:100vh;object-fit:contain;margin:0 auto}.page-break{break-before:page}';
+function makeChapters(blocks){
+  let cur={t:'المتن',b:[]};const ch=[cur];
+  for(const b of blocks){
+    if(b.k==='h'){
+      if(cur.b.length){cur={t:b.t,b:[]};ch.push(cur)}else cur.t=b.t;
+      cur.b.push(b);
+    }else cur.b.push(b);
+  }
+  return ch.filter(c=>c.b.length);
+}
+async function buildEpub(blocks,title,frontPages){
+  const chapters=makeChapters(blocks);
+  const x=(t,body)=>`<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="ar" xml:lang="ar" dir="rtl"><head><meta charset="utf-8"/><title>${esc(t)}</title><link rel="stylesheet" href="s.css"/></head><body>${body}</body></html>`;
+  const z=new JSZip(),F=(n,d,o)=>z.file(n,d,{createFolders:false,...o});
+  F('mimetype','application/epub+zip',{compression:'STORE'});
+  F('META-INF/container.xml','<?xml version="1.0"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/c.opf" media-type="application/oebps-package+xml"/></rootfiles></container>');
+  F('OEBPS/s.css',CSS);
+
+  const manifest=[],spine=[],nav=[];
+  let imageItems='';
+  for(let i=0;i<frontPages.length;i++){
+    const p=frontPages[i], id=`front${i+1}`, href=`images/front-${i+1}.jpg`;
+    F(`OEBPS/${href}`,p.bytes,{binary:true});
+    F(`OEBPS/${id}.xhtml`,x(`صفحة أصلية ${i+1}`,`<section class="facsimile"><img src="${href}" alt="صفحة أصلية من ملف PDF"/></section>`));
+    manifest.push(`<item id="${id}" href="${id}.xhtml" media-type="application/xhtml+xml"/>`);
+    imageItems+=`<item id="img${i+1}" href="${href}" media-type="image/jpeg"${i===0?' properties="cover-image"':''}/>`;
+    spine.push(`<itemref idref="${id}"/>`);
+    nav.push(`<li><a href="${id}.xhtml">صفحة تمهيدية ${i+1}</a></li>`);
+  }
+  chapters.forEach((c,i)=>{
+    const id=`c${i+1}`;
+    const body=c.b.map(b=>b.k==='h'?`<h2>${esc(b.t)}</h2>`:`<p>${esc(b.t)}</p>`).join('\n');
+    F(`OEBPS/${id}.xhtml`,x(c.t,body));
+    manifest.push(`<item id="${id}" href="${id}.xhtml" media-type="application/xhtml+xml"/>`);
+    spine.push(`<itemref idref="${id}"/>`);
+    nav.push(`<li><a href="${id}.xhtml">${esc(c.t)}</a></li>`);
+  });
+  F('OEBPS/nav.xhtml',x('الفهرس',`<nav epub:type="toc"><h2>الفهرس</h2><ol>${nav.join('')}</ol></nav>`));
+  const id='urn:uuid:'+(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:r&3|8).toString(16)}));
+  const ts=new Date().toISOString().replace(/\.\d+Z/,'Z');
+  F('OEBPS/c.opf',`<?xml version="1.0" encoding="utf-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="u" xml:lang="ar" dir="rtl"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="u">${id}</dc:identifier><dc:title>${esc(title)}</dc:title><dc:language>ar</dc:language><meta property="dcterms:modified">${ts}</meta></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="css" href="s.css" media-type="text/css"/>${manifest.join('')}${imageItems}</manifest><spine page-progression-direction="rtl">${spine.join('')}</spine></package>`);
+  return z.generateAsync({type:'blob',mimeType:'application/epub+zip',compression:'DEFLATE',compressionOptions:{level:6}});
+}
+
+function pageTextStats(lines){
+  const text=(lines||[]).map(x=>x.t).join(' ');
+  const longLines=(lines||[]).filter(x=>x.t.length>=55).length;
+  const avg=(lines||[]).length?text.length/lines.length:0;
+  return {text,chars:text.length,lineCount:(lines||[]).length,longLines,avg};
+}
+function isFrontMatter(lines,pageNo){
+  if(pageNo===1)return true;
+  const s=pageTextStats(lines),t=s.text.toLowerCase();
+  const frontWords=/الفهرس|المحتويات|حقوق الطبع|جميع الحقوق|الناشر|رقم الإيداع|الطبعة|isbn|إهداء|الإهداء|ترجمة|المؤلف|المراجع|المحتويات/i;
+  if(frontWords.test(t))return true;
+  if(s.chars<220 || (s.lineCount<4 && s.chars<420))return true;
+  return !(s.chars>300 && s.longLines>=3 && s.avg>=32);
+}
+function isFrontMatterText(text,pageNo){
+  if(pageNo===1)return true;
+  const clean=(text||'').replace(/\r/g,'').trim();
+  const lines=clean.split(/\n+/).map(t=>t.trim()).filter(Boolean);
+  const pseudo=lines.map(t=>({t,h:10,x0:0,x1:t.length*5}));
+  return isFrontMatter(pseudo,pageNo);
+}
+
+async function renderPageJpeg(page){
+  const vp=page.getViewport({scale:1.55}),cv=document.createElement('canvas');
+  cv.width=Math.ceil(vp.width);cv.height=Math.ceil(vp.height);
+  const ctx=cv.getContext('2d',{alpha:false});
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);
+  await page.render({canvasContext:ctx,viewport:vp}).promise;
+  const blob=await new Promise(resolve=>cv.toBlob(resolve,'image/jpeg',.86));
+  const bytes=await blob.arrayBuffer();
+  cv.width=cv.height=0;
+  return bytes;
+}
+
+/* ---------- UI flow ---------- */
+const view=n=>{['idle','work','done'].forEach(k=>$('#s-'+k).hidden=k!==n)};
+const T={direct:'مباشر',ai:'ذكاء اصطناعي',ocr:'OCR محلي',blank:'فارغة',fail:'يحتاج مراجعة'};
+function prog(p,txt){p=Math.round(p);$('#pct').textContent=ar(p)+'٪';$('#pf').style.width=p+'%';$('#pb').setAttribute('aria-valuenow',p);if(txt)$('#stg').textContent=txt}
+function chips(c){$('#chips').replaceChildren(...Object.keys(T).filter(k=>c[k]).map(k=>{const s=document.createElement('span');s.className='chip';s.textContent=T[k]+': '+ar(c[k]);return s}))}
+function fail(m){$('#err').textContent=m;$('#err').hidden=false;$('#again0').hidden=false;busy=false}
+function reset(){result=null;busy=false;$('#file').value='';$('#err').hidden=true;$('#again0').hidden=true;load(SAMPLE);$('#cap').textContent='معاينة حية: ستظهر هنا صفحات كتابك بعد التحويل';view('idle')}
+$('#again').onclick=$('#again0').onclick=reset;
+$('#pick').onclick=()=>$('#file').click();
+$('#file').onchange=e=>e.target.files[0]&&run(e.target.files[0]);
+['dragover','drop'].forEach(n=>addEventListener(n,e=>e.preventDefault()));
+const box=$('#drop');
+['dragenter','dragover'].forEach(n=>box.addEventListener(n,e=>{e.preventDefault();box.classList.add('drag')}));
+['dragleave','drop'].forEach(n=>box.addEventListener(n,e=>{e.preventDefault();box.classList.remove('drag')}));
+box.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)run(f)});
+
+async function run(file){
+  if(busy)return;
+  view('work');$('#fn').textContent=file.name;$('#err').hidden=true;$('#again0').hidden=true;prog(0,'جارٍ فتح الملف…');chips({});
+  if(!/pdf$/i.test(file.type)&&!/\.pdf$/i.test(file.name))return fail('الملف ليس PDF. اختر ملفاً بصيغة PDF.');
+  if(file.size>100*1048576)return fail('حجم الملف يتجاوز ١٠٠ ميغابايت.');
+  if(!window.pdfjsLib||!window.JSZip)return fail('تعذّر تحميل مكتبات التحويل. تحقق من الاتصال ثم أعد المحاولة.');
+  busy=true;pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  try{
+    const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise,n=pdf.numPages,force=$('#force').checked;
+    const lines=[],texts=[],tiers=[],frontPages=[],c={direct:0,ai:0,ocr:0,blank:0,fail:0,facsimile:0};
+    let bodyStarted=false;
+    for(let i=1;i<=n;i++){
+      const pg=await pdf.getPage(i);
+      const L=lineize(await pg.getTextContent());
+      // The first page is always preserved as the original cover.
+      if(i===1){
+        const bytes=await renderPageJpeg(pg);
+        frontPages.push({bytes,page:i});c.facsimile++;tiers[i-1]='facsimile';
+      }else{
+        let pageLines=L, pageText='', tier='direct';
+        const needsOcr=force||!good(L);
+        if(needsOcr){
+          prog(5+(i-1)/n*85,`الصفحة ${ar(i)} من ${ar(n)}: قراءة ضوئية لتحديد نوع الصفحة…`);
+          const r=await ocr(pg);tier=r.tier;pageText=r.text||'';
+          pageLines=blocksFromText(pageText).map(b=>({t:b.t,h:10,x0:0,x1:b.t.length*5}));
+        }
+        const hasReadableText=needsOcr?pageText.trim().length>0:good(L);
+        const front=!bodyStarted && isFrontMatter(pageLines,i);
+        if(front){
+          const bytes=await renderPageJpeg(pg);
+          frontPages.push({bytes,page:i});c.facsimile++;tiers[i-1]='facsimile';
+        }else{
+          bodyStarted=true;
+          if(needsOcr){texts[i-1]=pageText;tiers[i-1]=tier;}
+          else{lines[i-1]=L;tiers[i-1]='direct';}
+          if(!hasReadableText&&tier==='fail')tiers[i-1]='fail';
+          c[tiers[i-1]]++;
+        }
+      }
+      chips(c);pg.cleanup();prog(5+i/n*85,`الصفحة ${ar(i)} من ${ar(n)}`);
+    }
+    prog(92,'ترتيب الفصول وبناء الكتاب…');
+    const clean=strip(lines),blocks=[];
+    for(let i=0;i<n;i++){
+      if(tiers[i]==='facsimile')continue;
+      const pb=tiers[i]==='blank'?[]:tiers[i]==='fail'?[{k:'p',m:1,t:`[الصفحة ${ar(i+1)} تحتاج إلى مراجعة: تعذّرت قراءتها]`}] :clean[i]?blocksFromLines(clean[i]):blocksFromText(texts[i]||'');
+      pb.forEach((b,j)=>{const l=blocks[blocks.length-1];if(j===0&&b.k==='p'&&l&&l.k==='p'&&!b.m&&!l.m&&!END.test(l.t))l.t+=' '+b.t;else blocks.push(b)});
+    }
+    if(!blocks.length && !frontPages.length)return fail('لم يُعثر على محتوى قابل للتحويل في الملف.');
+    const title=file.name.replace(/\.pdf$/i,''),blob=await buildEpub(blocks,title,frontPages);
+    result={blob,name:title+'.epub'};prog(100,'اكتمل');
+    $('#sum').textContent=`${ar(n)} صفحة؛ ${ar(frontPages.length)} صفحة أصلية محفوظة كما هي؛ ${ar(blocks.length)} فقرة وعنوان. حجم الكتاب ${ar(Math.max(1,Math.round(blob.size/1024)))} كيلوبايت.`;
+    const w=$('#warn');w.hidden=!(c.fail||!bodyStarted);w.textContent=c.fail?`تعذّرت قراءة ${ar(c.fail)} صفحة من المتن، وقد وُسمت داخل الكتاب.`:!bodyStarted?'لم يتمكن النظام من تحديد بداية المتن تلقائياً؛ راجع الملف قبل الاعتماد.':'';
+    load(blocks);$('#cap').textContent='معاينة متن كتابك بعد التحويل.';
+    view('done');busy=false;
+  }catch(e){console.error(e);fail('تعذّر إكمال التحويل. جرّب ملف PDF آخر أو تحقق من سلامة الملف.')}
+}
+$('#dl').onclick=async()=>{if(!result)return;
+  try{const d=window.claude&&await claude.use('downloads');if(d){await d.save({filename:result.name,data:result.blob});return}}catch(e){if(e&&e.code==='declined')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(result.blob);a.download=result.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+</script>
+</body>
+</html>
