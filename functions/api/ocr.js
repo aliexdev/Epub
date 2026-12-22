@@ -11,6 +11,11 @@ const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }
 });
 
+// Safe status check: reports configuration only; never returns the API key.
+export async function onRequestGet({ env }) {
+  return json({ configured: Boolean(env.GEMINI_API_KEY), model: env.GEMINI_MODEL || "gemini-3.8-flash" });
+}
+
 export async function onRequestPost({ request, env }) {
   const origin = request.headers.get("Origin") || "";
   const allowed = (env.ALLOWED_ORIGINS || "").split(",").map(s => s.trim()).filter(Boolean);
@@ -24,7 +29,7 @@ export async function onRequestPost({ request, env }) {
   if (typeof image !== "string" || !image || image.length > 6000000 ||
       !/^[A-Za-z0-9+/]+={0,2}$/.test(image)) return json({ error: "Bad image" }, 400);
 
-  const model = env.GEMINI_MODEL || "gemini-3.5-flash";
+  const model = env.GEMINI_MODEL || "gemini-3.8-flash";
   const generationConfig = /^gemini-3/.test(model) ? {} : { temperature: 0 };
   let res;
   try {
